@@ -38,20 +38,61 @@ indiceLinhaLiquida = 1
 
 #Organiza as linhas do codigo    
 for linha in linhasBrutasDeCodigo[1:]:
-    print(linha)
+    print(linha.split(),"\n\n")
+    linhasLiquidasDeCodigo.append(linha.split())
     
-    linhaAtual = []
-    
-    if linha == "[":
-        linhasLiquidasDeCodigo.append([indiceLinhaLiquida,])
-    
-    
-indiceLinhaAtual = 1
-    
-while(True):
-    print(linhasBrutasDeCodigo[indiceLinhaAtual])
-    break
 
+#Pre organiza o vetor de Z--------
+
+tamanhoVetorDeZs = 0
+
+for linha in linhasLiquidasDeCodigo:
+    
+    if linha[1][0] == "Z":
+        tamanhoVetorDeZs += 1
+        
+while(tamanhoVetorDeZs > 0):
+    variaveisZ.append("0")
+    tamanhoVetorDeZs -= 1
+
+
+print(variaveisZ)
+
+#---------------------------------
+    
+    
+indiceLinhaAtual = 0
+
+print("\n\nIniciando Código: \n\n")
+
+while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
+    
+    print(f"Linha Atual: {indiceLinhaAtual +1}) {linhasBrutasDeCodigo[indiceLinhaAtual + 1]}")
+    print(f"indiceLinhaAtual {indiceLinhaAtual}")
+    print(f"linhasLiquidasDeCodigo {len(linhasLiquidasDeCodigo)}")
+    
+    if linhasLiquidasDeCodigo[indiceLinhaAtual][1] == "Y":
+        
+        if linhasLiquidasDeCodigo[indiceLinhaAtual][4] == "+":
+            variavelY +=1
+            print("Y incrementado")
+        else:
+            variavelY -= 1
+            print("Y decrementado")
+
+    
+    if linhasLiquidasDeCodigo[indiceLinhaAtual][1][0] == "X":
+        
+        xAtual = variaveisX[int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1]
+        
+        print(f"X Atual: {xAtual}")
+    
+    
+    indiceLinhaAtual += 1
+    print()
+    
+    
+print(variavelY)
 
 
 
