@@ -116,6 +116,34 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
     
     
     
+    if linhasLiquidasDeCodigo[indiceLinhaAtual][1] == "IF":
+        
+        if linhasLiquidasDeCodigo[indiceLinhaAtual][2][0] == "Y":
+            
+            if variavelY != 0:
+                
+                
+                indiceLinhaDestino = 0
+                
+                for l in linhasLiquidasDeCodigo:
+                    
+                    if l[0] == linhasLiquidasDeCodigo[indiceLinhaAtual][6]:
+                        
+                        indiceLinhaAtual = indiceLinhaDestino
+                        break
+                
+                indiceLinhaDestino += 1
+                
+                continue
+            
+            
+        elif linhasLiquidasDeCodigo[indiceLinhaAtual][2][0] == "X":
+            ...
+        else:
+            ...
+    
+    
+    
     indiceLinhaAtual += 1
     print()
     

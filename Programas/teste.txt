@@ -1,6 +1,5 @@
-teste de leitura
-
-3
-4
-
-6
+1 2 3 4
+[A] Y = Y + 1  
+[-] Y = Y + 1  
+[-] Y = Y - 1  
+[-] IF Y != 0 GOTO [A]
