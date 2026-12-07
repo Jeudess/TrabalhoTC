@@ -30,7 +30,10 @@ with open(f"Programas/{programas[int(programaSelecionado) - 1]}", "r") as progra
     print("\n")
 
     variaveisX = linhasBrutasDeCodigo[0].split()
+    
+    variaveisX = list(map(int,variaveisX))
 
+    
     print(variaveisX)
     
 
@@ -52,7 +55,7 @@ for linha in linhasLiquidasDeCodigo:
         tamanhoVetorDeZs += 1
         
 while(tamanhoVetorDeZs > 0):
-    variaveisZ.append("0")
+    variaveisZ.append(0)
     tamanhoVetorDeZs -= 1
 
 
@@ -81,11 +84,36 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
             print("Y decrementado")
 
     
+    # Operaçoes com X
     if linhasLiquidasDeCodigo[indiceLinhaAtual][1][0] == "X":
         
-        xAtual = variaveisX[int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1]
+        xAtual = int(variaveisX[int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1])
         
         print(f"X Atual: {xAtual}")
+    
+        if linhasLiquidasDeCodigo[indiceLinhaAtual][4] == "+":
+            variaveisX[xAtual - 1] += 1
+            print("X incrementado")
+        else:
+            variaveisX[xAtual - 1] -= 1
+            print("X decrementado")
+            
+            
+    
+    # Operaçoes com Z
+    if linhasLiquidasDeCodigo[indiceLinhaAtual][1][0] == "Z":
+            
+        ZAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1])
+            
+        print(f"Z Atual: {ZAtual}")
+        
+        if linhasLiquidasDeCodigo[indiceLinhaAtual][4] == "+":
+            variaveisZ[ZAtual - 1] += 1
+            print("Z incrementado")
+        else:
+            variaveisZ[ZAtual - 1] -= 1
+            print("Z decrementado")
+    
     
     
     indiceLinhaAtual += 1
@@ -93,6 +121,8 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
     
     
 print(variavelY)
+print("Variaveis X: ", variaveisX)
+print("Variaveis Z: ", variaveisZ)
 
 
 
