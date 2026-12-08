@@ -116,10 +116,11 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
     
     # Operaçoes com Z
     if linhasLiquidasDeCodigo[indiceLinhaAtual][1][0] == "Z":
-            
-        ZAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1])
-            
-        print(f"Z Atual: {ZAtual}")
+        
+        valorZAtual = int(variaveisZ[int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1])
+        ZAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1
+                
+        print(f"Valor Z Atual: {valorZAtual}")
         
         if linhasLiquidasDeCodigo[indiceLinhaAtual][4] == "+":
             variaveisZ[ZAtual - 1] += 1
@@ -193,3 +194,4 @@ print("Variaveis Z: ", variaveisZ)
 
 # Falta implemesntar o IF pra x e z
 # Falta Organizar os prints e partes do codigo em arquivos
+# tem que alterar a forma de contegem dos Z na linha 52
