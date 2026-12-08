@@ -98,9 +98,10 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
         #Acho que essex atual é o problema, eu devo salvar em outra variavelpra usar nos if esse 
         # int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1
         # e depois alterar no z tb
-        xAtual = int(variaveisX[int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1])
+        valorXAtual = int(variaveisX[int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1])
+        xAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1
         
-        print(f"X Atual: {xAtual}")
+        print(f"Valor X Atual: {valorXAtual}")
     
         if linhasLiquidasDeCodigo[indiceLinhaAtual][4] == "+":
             variaveisX[xAtual - 1] += 1
@@ -153,9 +154,10 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
             
         elif linhasLiquidasDeCodigo[indiceLinhaAtual][2][0] == "X":
             
-            xAtual = int(variaveisX[int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1])
-            
-            print(f"X Atual: {xAtual}")
+            valorXAtual = int(variaveisX[int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1])
+            xAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1
+                    
+            print(f"Valor X Atual: {valorXAtual}")
             
             if variaveisX[xAtual - 1] != 0:
                 
