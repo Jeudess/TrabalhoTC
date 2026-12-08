@@ -48,11 +48,15 @@ for linha in linhasBrutasDeCodigo[1:]:
 #Pre organiza o vetor de Z--------
 
 tamanhoVetorDeZs = 0
+zContados = []
 
 for linha in linhasLiquidasDeCodigo:
     
     if linha[1][0] == "Z":
-        tamanhoVetorDeZs += 1
+        
+        if linha[1] not in zContados:
+            zContados.append(linha[1])
+            tamanhoVetorDeZs += 1
         
 while(tamanhoVetorDeZs > 0):
     variaveisZ.append(0)
@@ -194,4 +198,4 @@ print("Variaveis Z: ", variaveisZ)
 
 # Falta implemesntar o IF pra x e z
 # Falta Organizar os prints e partes do codigo em arquivos
-# tem que alterar a forma de contegem dos Z na linha 52
+# tem que verificar os z pq eles tao em ordem errada
