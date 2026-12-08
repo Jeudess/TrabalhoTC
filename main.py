@@ -147,17 +147,22 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
                 
                 
                 indiceLinhaDestino = 0
+                labelExiste = False
                 
                 for l in linhasLiquidasDeCodigo:
                     
                     if l[0] == linhasLiquidasDeCodigo[indiceLinhaAtual][6]:
                         
                         indiceLinhaAtual = indiceLinhaDestino
+                        labelExiste = True
                         break
                 
                     indiceLinhaDestino += 1
                 
-                continue
+                if labelExiste:              
+                    continue
+                                
+                break
             
             
         elif linhasLiquidasDeCodigo[indiceLinhaAtual][2][0] == "X":
@@ -171,17 +176,22 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
             if variaveisX[xAtual] != 0:
                 
                 indiceLinhaDestino = 0
+                labelExiste = False
                 
                 for l in linhasLiquidasDeCodigo:
                                     
                     if l[0] == linhasLiquidasDeCodigo[indiceLinhaAtual][6]:
                                         
                         indiceLinhaAtual = indiceLinhaDestino
+                        labelExiste = True
                         break
                                 
                     indiceLinhaDestino += 1
                                 
-                continue
+                if labelExiste:              
+                    continue
+                                
+                break
             
         else:
             
@@ -194,17 +204,22 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
             if variaveisZ[ZAtual] != 0:
                             
                 indiceLinhaDestino = 0
+                labelExiste = False
                             
                 for l in linhasLiquidasDeCodigo:
                                                 
                     if l[0] == linhasLiquidasDeCodigo[indiceLinhaAtual][6]:
                                                     
                         indiceLinhaAtual = indiceLinhaDestino
+                        labelExiste = True
                         break
                                             
                     indiceLinhaDestino += 1
-                                            
-                continue
+                
+                if labelExiste:              
+                    continue
+                
+                break
     
     
     
@@ -219,7 +234,7 @@ print("Variaveis Z: ", variaveisZ)
 
 
 
-
+# Falta implemetar o [E], que finaliza o programa
 # Testar o programa
 # Falta Organizar os prints e partes do codigo em arquivos
 # Verificar se o "continue" nas linhas de IF nao vao dar problema
