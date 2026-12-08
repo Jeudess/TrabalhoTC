@@ -106,14 +106,15 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
         xAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1
         
         print(f"Valor X Atual: {valorXAtual}")
+        print(f"Indice X Atual: {xAtual}")
     
         if linhasLiquidasDeCodigo[indiceLinhaAtual][4] == "+":
-            variaveisX[xAtual - 1] += 1
+            variaveisX[xAtual] += 1
             print("X incrementado")
         else:
-            if variaveisX[xAtual - 1] > 0:
+            if variaveisX[xAtual] > 0:
                 print("Entrou")
-                variaveisX[xAtual - 1] -= 1
+                variaveisX[xAtual] -= 1
             print("X decrementado")
             
             
@@ -125,13 +126,15 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
         ZAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1
                 
         print(f"Valor Z Atual: {valorZAtual}")
+        print(f"Indice Z Atual: {ZAtual}")
+        
         
         if linhasLiquidasDeCodigo[indiceLinhaAtual][4] == "+":
-            variaveisZ[ZAtual - 1] += 1
+            variaveisZ[ZAtual] += 1
             print("Z incrementado")
         else:
-            if variaveisZ[ZAtual - 1] > 0:
-                variaveisZ[ZAtual - 1] -= 1
+            if variaveisZ[ZAtual] > 0:
+                variaveisZ[ZAtual] -= 1
             print("Z decrementado")
     
     
@@ -152,7 +155,7 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
                         indiceLinhaAtual = indiceLinhaDestino
                         break
                 
-                indiceLinhaDestino += 1
+                    indiceLinhaDestino += 1
                 
                 continue
             
@@ -163,8 +166,9 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
             xAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1
                     
             print(f"Valor X Atual: {valorXAtual}")
+            print(f"Indice X Atual: {xAtual}")
             
-            if variaveisX[xAtual - 1] != 0:
+            if variaveisX[xAtual] != 0:
                 
                 indiceLinhaDestino = 0
                 
@@ -175,12 +179,32 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
                         indiceLinhaAtual = indiceLinhaDestino
                         break
                                 
-                indiceLinhaDestino += 1
+                    indiceLinhaDestino += 1
                                 
                 continue
             
         else:
-            ...
+            
+            valorZAtual = int(variaveisZ[int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1])
+            ZAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1
+                                
+            print(f"Valor Z Atual: {valorZAtual}")
+            print(f"Indice Z Atual: {ZAtual}")
+            
+            if variaveisZ[ZAtual] != 0:
+                            
+                indiceLinhaDestino = 0
+                            
+                for l in linhasLiquidasDeCodigo:
+                                                
+                    if l[0] == linhasLiquidasDeCodigo[indiceLinhaAtual][6]:
+                                                    
+                        indiceLinhaAtual = indiceLinhaDestino
+                        break
+                                            
+                    indiceLinhaDestino += 1
+                                            
+                continue
     
     
     
@@ -196,6 +220,6 @@ print("Variaveis Z: ", variaveisZ)
 
 
 
-# Falta implemesntar o IF pra x e z
+# Testar o programa
 # Falta Organizar os prints e partes do codigo em arquivos
-# tem que verificar os z pq eles tao em ordem errada
+# Verificar se o "continue" nas linhas de IF nao vao dar problema
