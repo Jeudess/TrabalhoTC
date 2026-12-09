@@ -1,40 +1,17 @@
-import os
+from leitor import LerProgramas, IniciaXeLinhasBrutas
 
-programas = []
-contador = 1
-
-print("Selecione o programa que deseja ler\n")
-
-for programa in os.listdir("Programas"):
-    programas.append(programa)
-    
-    print(f"{contador}) {programa}")
-    contador += 1
-    
-    
+programas = LerProgramas()
 
 programaSelecionado = input("\nDigite o numero: ")
 
 print(programas[int(programaSelecionado) - 1])
 
-variaveisX = []
+variaveisX , linhasBrutasDeCodigo = IniciaXeLinhasBrutas(programas,programaSelecionado)
+
+
 variaveisZ = []
 variavelY = 0
-linhasBrutasDeCodigo = []
 linhasLiquidasDeCodigo = []
-
-
-with open(f"Programas/{programas[int(programaSelecionado) - 1]}", "r") as programaAtual:
-    linhasBrutasDeCodigo = programaAtual.readlines()
-    print(linhasBrutasDeCodigo)
-    print("\n")
-
-    variaveisX = linhasBrutasDeCodigo[0].split()
-    
-    variaveisX = list(map(int,variaveisX))
-
-    
-    print(variaveisX)
     
 
 indiceLinhaLiquida = 1
