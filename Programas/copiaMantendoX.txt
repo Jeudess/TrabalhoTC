@@ -1,0 +1,16 @@
+12
+[A] IF X1 != 0 GOTO [B]
+[-] Z2 = Z2 + 1
+[-] IF Z2 != 0 GOTO [C]
+[B] X1 = X1 - 1
+[-] Y = Y + 1
+[-] Z1 = Z1 + 1
+[-] Z2 = Z2 + 1
+[-] IF Z2 != 0 GOTO [A]
+[C] IF Z1 != 0 GOTO [D]
+[-] Z2 = Z2 + 1
+[-] IF Z2 != 0 GOTO [E]
+[D] Z1 = Z1 - 1
+[-] X1 = X1 + 1
+[-] Z2 = Z2 + 1
+[-] IF Z2 != 0 GOTO [C]

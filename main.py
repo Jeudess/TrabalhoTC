@@ -234,7 +234,5 @@ print("Variaveis Z: ", variaveisZ)
 
 
 
-# Falta implemetar o [E], que finaliza o programa
 # Testar o programa
 # Falta Organizar os prints e partes do codigo em arquivos
-# Verificar se o "continue" nas linhas de IF nao vao dar problema
