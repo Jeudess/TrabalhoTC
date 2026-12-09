@@ -1,4 +1,5 @@
 from leitor import *
+from computacao import *
 
 programas = LerProgramas()
 
@@ -30,59 +31,17 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
     print("Variaveis Z: ", variaveisZ,"\n\n")
     
     
-    
-    if linhasLiquidasDeCodigo[indiceLinhaAtual][1] == "Y":
-        
-        if linhasLiquidasDeCodigo[indiceLinhaAtual][4] == "+":
-            variavelY +=1
-            print("Y incrementado")
-        else:
-            if variavelY > 0:
-                variavelY -= 1
-            print("Y decrementado")
+    # Operaçoes com Y -----------------------------------------------
+    variavelY = OperacoesComY(linhasLiquidasDeCodigo, indiceLinhaAtual, variavelY)
 
     
-    # Operaçoes com X
-    if linhasLiquidasDeCodigo[indiceLinhaAtual][1][0] == "X":
-        
-        
-        #Acho que essex atual é o problema, eu devo salvar em outra variavelpra usar nos if esse 
-        # int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1
-        # e depois alterar no z tb
-        valorXAtual = int(variaveisX[int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1])
-        xAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1
-        
-        print(f"Valor X Atual: {valorXAtual}")
-        print(f"Indice X Atual: {xAtual}")
-    
-        if linhasLiquidasDeCodigo[indiceLinhaAtual][4] == "+":
-            variaveisX[xAtual] += 1
-            print("X incrementado")
-        else:
-            if variaveisX[xAtual] > 0:
-                print("Entrou")
-                variaveisX[xAtual] -= 1
-            print("X decrementado")
+    # Operaçoes com X -----------------------------------------------
+    variaveisX = OperacoesComX(linhasLiquidasDeCodigo, indiceLinhaAtual,variaveisX)
             
             
     
-    # Operaçoes com Z
-    if linhasLiquidasDeCodigo[indiceLinhaAtual][1][0] == "Z":
-        
-        valorZAtual = int(variaveisZ[int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1])
-        ZAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1
-                
-        print(f"Valor Z Atual: {valorZAtual}")
-        print(f"Indice Z Atual: {ZAtual}")
-        
-        
-        if linhasLiquidasDeCodigo[indiceLinhaAtual][4] == "+":
-            variaveisZ[ZAtual] += 1
-            print("Z incrementado")
-        else:
-            if variaveisZ[ZAtual] > 0:
-                variaveisZ[ZAtual] -= 1
-            print("Z decrementado")
+    # Operaçoes com Z -----------------------------------------------
+    variaveisZ = OperacoesComZ(linhasLiquidasDeCodigo, indiceLinhaAtual, variaveisZ)
     
     
     
