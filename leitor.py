@@ -17,7 +17,8 @@ def LerProgramas() -> list:
     return programas
 
 
-
+# Essa função vai colocar as variaveis x em uma list e vai separar as linhas do programa em uma 
+# list com as linhas em formato de STR assim '[-] Y = Y + 1'
 def IniciaXeLinhasBrutas(programas: list, programaSelecionado: int) -> list[list[int] , list[str]]:
     
     variaveisX = []
@@ -38,7 +39,9 @@ def IniciaXeLinhasBrutas(programas: list, programaSelecionado: int) -> list[list
         return [variaveisX, linhasBrutasDeCodigo]
     
     
-    
+# Essa função vai separar as linhas do programa em uma 
+# list com as linhas nesse formato ['[-]', 'Y', '=', 'Y', '+', '1'], assim transformando as
+# linhas brutas de codigo em linhas liquidas de codigo, que são masi faceis de trabalhar   
 def IniciaLinhasLiquidas(linhasBrutasDeCodigo: list) -> list:
     
     linhasLiquidasDeCodigo = []
@@ -50,7 +53,8 @@ def IniciaLinhasLiquidas(linhasBrutasDeCodigo: list) -> list:
     return linhasLiquidasDeCodigo
 
 
-
+# Essa função vai contar a quantidade de variaveis z no codigo e criar um vetor 
+# com a quantidade de z iniciados como 0 , assim, 3 Zs -> [0, 0, 0]
 def IniciaZ(linhasLiquidasDeCodigo: list) -> list:
     
     tamanhoVetorDeZs = 0

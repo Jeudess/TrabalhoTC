@@ -1,5 +1,7 @@
 
-
+# Operaçoes com Y -----------------------------------------------
+# nessa função ele faz operações de incremento e decremento de Y, tipo
+# [-] Y = Y + 1 e [-] Y = Y - 1
 def OperacoesComY(linhasLiquidasDeCodigo: list,indiceLinhaAtual: int, variavelY: int) -> int:
     
     if linhasLiquidasDeCodigo[indiceLinhaAtual][1] == "Y":
@@ -14,15 +16,14 @@ def OperacoesComY(linhasLiquidasDeCodigo: list,indiceLinhaAtual: int, variavelY:
             
     return variavelY
 
-
+# Operaçoes com X -----------------------------------------------
+# nessa função ele faz operações de incremento e decremento de X, tipo
+# [-] X1 = X1 + 1 e [-] X1 = X1 - 1
 def OperacoesComX(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variaveisX: list) -> list:
     
     if linhasLiquidasDeCodigo[indiceLinhaAtual][1][0] == "X":
             
             
-            #Acho que essex atual é o problema, eu devo salvar em outra variavelpra usar nos if esse 
-            # int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1
-            # e depois alterar no z tb
             valorXAtual = int(variaveisX[int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1])
             xAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1
             
@@ -42,7 +43,9 @@ def OperacoesComX(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variaveis
 
 
 
-
+# Operaçoes com Z -----------------------------------------------
+# nessa função ele faz operações de incremento e decremento de Z, tipo
+# [-] Z1 = Z1 + 1 e [-] Z1 = Z1 - 1 
 def OperacoesComZ(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variaveisZ: list) -> list:
     
     if linhasLiquidasDeCodigo[indiceLinhaAtual][1][0] == "Z":
@@ -64,7 +67,9 @@ def OperacoesComZ(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variaveis
                 
     return variaveisZ
 
-
+# Operaçoes com IF ----------------------------------------------
+# Nessa função ele faz operações com IF, tipo
+# [-] IF X1 != 0 GOTO [A]
 def OperacoesComIF(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variavelY: int, variaveisX: list, variaveisZ: list):
     
     if linhasLiquidasDeCodigo[indiceLinhaAtual][1] == "IF":

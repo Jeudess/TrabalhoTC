@@ -57,7 +57,7 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
     
     # Operaçoes com X -----------------------------------------------
     # nessa função ele faz operações de incremento e decremento de X, tipo
-        # [-] X1 = X1 + 1 e [-] X1 = X1 - 1 
+    # [-] X1 = X1 + 1 e [-] X1 = X1 - 1 
     variaveisX = OperacoesComX(linhasLiquidasDeCodigo, indiceLinhaAtual,variaveisX)
             
             
