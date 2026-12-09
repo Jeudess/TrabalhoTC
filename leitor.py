@@ -1,5 +1,7 @@
 import os
 
+# Essa Função ler todos os programas que estão na Programas
+# e retorna uma list com o nome deles
 def LerProgramas() -> list:
     programas = []
     contador = 1

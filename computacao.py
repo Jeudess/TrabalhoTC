@@ -71,7 +71,6 @@ def OperacoesComIF(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variavel
         
         indiceLinhaDestino = 0
         labelExiste = 0
-        indiceResultado = indiceLinhaAtual
             
         if linhasLiquidasDeCodigo[indiceLinhaAtual][2][0] == "Y":
                 
@@ -81,7 +80,6 @@ def OperacoesComIF(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variavel
                         
                     if l[0] == linhasLiquidasDeCodigo[indiceLinhaAtual][6]:
                             
-                        indiceResultado = indiceLinhaDestino
                         labelExiste = 1
                         break
                     
@@ -104,7 +102,6 @@ def OperacoesComIF(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variavel
                                         
                     if l[0] == linhasLiquidasDeCodigo[indiceLinhaAtual][6]:
                                             
-                        indiceResultado = indiceLinhaDestino
                         labelExiste = 1
                         break
                                     
@@ -126,7 +123,6 @@ def OperacoesComIF(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variavel
                                                     
                     if l[0] == linhasLiquidasDeCodigo[indiceLinhaAtual][6]:
                                                         
-                        indiceResultado = indiceLinhaDestino
                         labelExiste = 1
                         break
                                                 
