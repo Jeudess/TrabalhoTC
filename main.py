@@ -1,4 +1,4 @@
-from leitor import LerProgramas, IniciaXeLinhasBrutas
+from leitor import *
 
 programas = LerProgramas()
 
@@ -8,41 +8,11 @@ print(programas[int(programaSelecionado) - 1])
 
 variaveisX , linhasBrutasDeCodigo = IniciaXeLinhasBrutas(programas,programaSelecionado)
 
+linhasLiquidasDeCodigo = IniciaLinhasLiquidas(linhasBrutasDeCodigo)
 
-variaveisZ = []
+variaveisZ = IniciaZ(linhasLiquidasDeCodigo)
 variavelY = 0
-linhasLiquidasDeCodigo = []
     
-
-indiceLinhaLiquida = 1
-
-#Organiza as linhas do codigo    
-for linha in linhasBrutasDeCodigo[1:]:
-    print(linha.split(),"\n\n")
-    linhasLiquidasDeCodigo.append(linha.split())
-    
-
-#Pre organiza o vetor de Z--------
-
-tamanhoVetorDeZs = 0
-zContados = []
-
-for linha in linhasLiquidasDeCodigo:
-    
-    if linha[1][0] == "Z":
-        
-        if linha[1] not in zContados:
-            zContados.append(linha[1])
-            tamanhoVetorDeZs += 1
-        
-while(tamanhoVetorDeZs > 0):
-    variaveisZ.append(0)
-    tamanhoVetorDeZs -= 1
-
-
-print(variaveisZ)
-
-#---------------------------------
     
     
 indiceLinhaAtual = 0
