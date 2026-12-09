@@ -17,6 +17,7 @@ variavelY = 0
     
     
 indiceLinhaAtual = 0
+labelExiste = 2
 
 print(f"linhasLiquidasDeCodigo {len(linhasLiquidasDeCodigo)}")
 print("\n\nIniciando Código: \n\n")
@@ -44,88 +45,14 @@ while(indiceLinhaAtual < len(linhasLiquidasDeCodigo)):
     variaveisZ = OperacoesComZ(linhasLiquidasDeCodigo, indiceLinhaAtual, variaveisZ)
     
     
+    # Operaçoes com IF ----------------------------------------------
+    indiceLinhaAtual , labelExiste = OperacoesComIF(linhasLiquidasDeCodigo, indiceLinhaAtual, variavelY, variaveisX, variaveisZ)
     
-    if linhasLiquidasDeCodigo[indiceLinhaAtual][1] == "IF":
-        
-        if linhasLiquidasDeCodigo[indiceLinhaAtual][2][0] == "Y":
-            
-            if variavelY != 0:
-                
-                
-                indiceLinhaDestino = 0
-                labelExiste = False
-                
-                for l in linhasLiquidasDeCodigo:
-                    
-                    if l[0] == linhasLiquidasDeCodigo[indiceLinhaAtual][6]:
-                        
-                        indiceLinhaAtual = indiceLinhaDestino
-                        labelExiste = True
-                        break
-                
-                    indiceLinhaDestino += 1
-                
-                if labelExiste:              
-                    continue
-                                
-                break
-            
-            
-        elif linhasLiquidasDeCodigo[indiceLinhaAtual][2][0] == "X":
-            
-            valorXAtual = int(variaveisX[int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1])
-            xAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1
-                    
-            print(f"Valor X Atual: {valorXAtual}")
-            print(f"Indice X Atual: {xAtual}")
-            
-            if variaveisX[xAtual] != 0:
-                
-                indiceLinhaDestino = 0
-                labelExiste = False
-                
-                for l in linhasLiquidasDeCodigo:
-                                    
-                    if l[0] == linhasLiquidasDeCodigo[indiceLinhaAtual][6]:
-                                        
-                        indiceLinhaAtual = indiceLinhaDestino
-                        labelExiste = True
-                        break
-                                
-                    indiceLinhaDestino += 1
-                                
-                if labelExiste:              
-                    continue
-                                
-                break
-            
-        else:
-            
-            valorZAtual = int(variaveisZ[int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1])
-            ZAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1
-                                
-            print(f"Valor Z Atual: {valorZAtual}")
-            print(f"Indice Z Atual: {ZAtual}")
-            
-            if variaveisZ[ZAtual] != 0:
-                            
-                indiceLinhaDestino = 0
-                labelExiste = False
-                            
-                for l in linhasLiquidasDeCodigo:
-                                                
-                    if l[0] == linhasLiquidasDeCodigo[indiceLinhaAtual][6]:
-                                                    
-                        indiceLinhaAtual = indiceLinhaDestino
-                        labelExiste = True
-                        break
-                                            
-                    indiceLinhaDestino += 1
-                
-                if labelExiste:              
-                    continue
-                
-                break
+    if labelExiste == 1:
+        continue
+    
+    if labelExiste == 0:
+        break
     
     
     

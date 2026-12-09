@@ -63,3 +63,75 @@ def OperacoesComZ(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variaveis
                 print("Z decrementado")
                 
     return variaveisZ
+
+
+def OperacoesComIF(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variavelY: int, variaveisX: list, variaveisZ: list):
+    
+    if linhasLiquidasDeCodigo[indiceLinhaAtual][1] == "IF":
+        
+        indiceLinhaDestino = 0
+        labelExiste = 0
+        indiceResultado = indiceLinhaAtual
+            
+        if linhasLiquidasDeCodigo[indiceLinhaAtual][2][0] == "Y":
+                
+            if variavelY != 0:
+                    
+                for l in linhasLiquidasDeCodigo:
+                        
+                    if l[0] == linhasLiquidasDeCodigo[indiceLinhaAtual][6]:
+                            
+                        indiceResultado = indiceLinhaDestino
+                        labelExiste = 1
+                        break
+                    
+                    indiceLinhaDestino += 1
+                    
+                return [indiceLinhaDestino, labelExiste]
+                
+                
+        elif linhasLiquidasDeCodigo[indiceLinhaAtual][2][0] == "X":
+                
+            valorXAtual = int(variaveisX[int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1])
+            xAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1
+                        
+            print(f"Valor X Atual: {valorXAtual}")
+            print(f"Indice X Atual: {xAtual}")
+                
+            if variaveisX[xAtual] != 0:
+                    
+                for l in linhasLiquidasDeCodigo:
+                                        
+                    if l[0] == linhasLiquidasDeCodigo[indiceLinhaAtual][6]:
+                                            
+                        indiceResultado = indiceLinhaDestino
+                        labelExiste = 1
+                        break
+                                    
+                    indiceLinhaDestino += 1
+                                    
+                return [indiceLinhaDestino, labelExiste]
+                
+        else:
+                
+            valorZAtual = int(variaveisZ[int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1])
+            ZAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1
+                                    
+            print(f"Valor Z Atual: {valorZAtual}")
+            print(f"Indice Z Atual: {ZAtual}")
+                
+            if variaveisZ[ZAtual] != 0:
+                                
+                for l in linhasLiquidasDeCodigo:
+                                                    
+                    if l[0] == linhasLiquidasDeCodigo[indiceLinhaAtual][6]:
+                                                        
+                        indiceResultado = indiceLinhaDestino
+                        labelExiste = 1
+                        break
+                                                
+                    indiceLinhaDestino += 1
+                    
+                return [indiceLinhaDestino, labelExiste]
+            
+    return [indiceLinhaAtual , 2]
