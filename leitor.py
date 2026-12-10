@@ -6,8 +6,6 @@ def LerProgramas() -> list:
     programas = []
     contador = 1
 
-    print("Selecione o programa que deseja ler\n")
-
     for programa in os.listdir("Programas"):
         programas.append(programa)
     
@@ -26,15 +24,10 @@ def IniciaXeLinhasBrutas(programas: list, programaSelecionado: int) -> list[list
     
     with open(f"Programas/{programas[int(programaSelecionado) - 1]}", "r") as programaAtual:
         linhasBrutasDeCodigo = programaAtual.readlines()
-        print(linhasBrutasDeCodigo)
-        print("\n")
 
         variaveisX = linhasBrutasDeCodigo[0].split()
     
         variaveisX = list(map(int,variaveisX))
-
-    
-        print(variaveisX)
         
         return [variaveisX, linhasBrutasDeCodigo]
     
@@ -47,7 +40,6 @@ def IniciaLinhasLiquidas(linhasBrutasDeCodigo: list) -> list:
     linhasLiquidasDeCodigo = []
     
     for linha in linhasBrutasDeCodigo[1:]:
-        print(linha.split(),"\n\n")
         linhasLiquidasDeCodigo.append(linha.split())
         
     return linhasLiquidasDeCodigo
@@ -74,5 +66,4 @@ def IniciaZ(linhasLiquidasDeCodigo: list) -> list:
         tamanhoVetorDeZs -= 1
 
 
-    print(variaveisZ)
     return variaveisZ

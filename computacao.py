@@ -2,42 +2,43 @@
 # Operaçoes com Y -----------------------------------------------
 # nessa função ele faz operações de incremento e decremento de Y, tipo
 # [-] Y = Y + 1 e [-] Y = Y - 1
-def OperacoesComY(linhasLiquidasDeCodigo: list,indiceLinhaAtual: int, variavelY: int) -> int:
+def OperacoesComY(linhasLiquidasDeCodigo: list,indiceLinhaAtual: int, variavelY: int, printarSnapshot: int) -> int:
     
     if linhasLiquidasDeCodigo[indiceLinhaAtual][1] == "Y":
             
             if linhasLiquidasDeCodigo[indiceLinhaAtual][4] == "+":
                 variavelY +=1
-                print("Y incrementado")
+                if printarSnapshot == 1:
+                    print("Y incrementado")
             else:
                 if variavelY > 0:
                     variavelY -= 1
-                print("Y decrementado")
+                if printarSnapshot == 1:
+                    print("Y decrementado")
             
     return variavelY
 
 # Operaçoes com X -----------------------------------------------
 # nessa função ele faz operações de incremento e decremento de X, tipo
 # [-] X1 = X1 + 1 e [-] X1 = X1 - 1
-def OperacoesComX(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variaveisX: list) -> list:
+def OperacoesComX(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variaveisX: list, printarSnapshot: int) -> list:
     
     if linhasLiquidasDeCodigo[indiceLinhaAtual][1][0] == "X":
-            
-            
-            valorXAtual = int(variaveisX[int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1])
+        
             xAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1
-            
-            print(f"Valor X Atual: {valorXAtual}")
-            print(f"Indice X Atual: {xAtual}")
+
         
             if linhasLiquidasDeCodigo[indiceLinhaAtual][4] == "+":
                 variaveisX[xAtual] += 1
-                print("X incrementado")
+                
+                if printarSnapshot == 1:
+                    print("X incrementado")
             else:
                 if variaveisX[xAtual] > 0:
-                    print("Entrou")
                     variaveisX[xAtual] -= 1
-                print("X decrementado")
+                
+                if printarSnapshot == 1:
+                    print("X decrementado")
                 
     return variaveisX
 
@@ -46,24 +47,21 @@ def OperacoesComX(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variaveis
 # Operaçoes com Z -----------------------------------------------
 # nessa função ele faz operações de incremento e decremento de Z, tipo
 # [-] Z1 = Z1 + 1 e [-] Z1 = Z1 - 1 
-def OperacoesComZ(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variaveisZ: list) -> list:
+def OperacoesComZ(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variaveisZ: list, printarSnapshot: int) -> list:
     
     if linhasLiquidasDeCodigo[indiceLinhaAtual][1][0] == "Z":
-            
-            valorZAtual = int(variaveisZ[int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1])
+
             ZAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][1][1]) - 1
-                    
-            print(f"Valor Z Atual: {valorZAtual}")
-            print(f"Indice Z Atual: {ZAtual}")
-            
-            
+
             if linhasLiquidasDeCodigo[indiceLinhaAtual][4] == "+":
                 variaveisZ[ZAtual] += 1
-                print("Z incrementado")
+                if printarSnapshot == 1:
+                    print("Z incrementado")
             else:
                 if variaveisZ[ZAtual] > 0:
                     variaveisZ[ZAtual] -= 1
-                print("Z decrementado")
+                if printarSnapshot == 1:
+                    print("Z decrementado")
                 
     return variaveisZ
 
@@ -95,11 +93,8 @@ def OperacoesComIF(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variavel
                 
         elif linhasLiquidasDeCodigo[indiceLinhaAtual][2][0] == "X":
                 
-            valorXAtual = int(variaveisX[int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1])
             xAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1
-                        
-            print(f"Valor X Atual: {valorXAtual}")
-            print(f"Indice X Atual: {xAtual}")
+
                 
             if variaveisX[xAtual] != 0:
                     
@@ -116,11 +111,8 @@ def OperacoesComIF(linhasLiquidasDeCodigo: list, indiceLinhaAtual: int, variavel
                 
         else:
                 
-            valorZAtual = int(variaveisZ[int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1])
             ZAtual = int(linhasLiquidasDeCodigo[indiceLinhaAtual][2][1]) - 1
-                                    
-            print(f"Valor Z Atual: {valorZAtual}")
-            print(f"Indice Z Atual: {ZAtual}")
+
                 
             if variaveisZ[ZAtual] != 0:
                                 
