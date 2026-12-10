@@ -1,6 +1,6 @@
 # Interpretador da Linguagem L
 
-Este projeto é um interpretador que permite executar programas escritos na linguagem L, estudada na disciplina de Teoria da Computação.
+Esse projeto executa códigos na linguagem L
 
 ## 1. Variáveis
 
